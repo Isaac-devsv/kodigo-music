@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 const validar = (datos) => {
   const errores = {}
@@ -19,19 +19,13 @@ const validar = (datos) => {
 }
 
 const FormularioPublicacion = ({ publicacionEditar, alGuardar, alCancelar, guardando }) => {
-  const [datos, setDatos] = useState({ title: '', body: '' })
+  const [datos, setDatos] = useState(
+    publicacionEditar
+      ? { title: publicacionEditar.title, body: publicacionEditar.body }
+      : { title: '', body: '' }
+  )
   const [errores, setErrores] = useState({})
   const [enviado, setEnviado] = useState(false)
-
-  useEffect(() => {
-    if (publicacionEditar) {
-      setDatos({ title: publicacionEditar.title, body: publicacionEditar.body })
-    } else {
-      setDatos({ title: '', body: '' })
-    }
-    setErrores({})
-    setEnviado(false)
-  }, [publicacionEditar])
 
   const manejarCambio = (e) => {
     const nuevosDatos = { ...datos, [e.target.name]: e.target.value }

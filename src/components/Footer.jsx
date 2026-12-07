@@ -1,6 +1,6 @@
-const Footer = () => {
-  const anio = new Date().getFullYear()
+const anio = new Date().getFullYear()
 
+const Footer = () => {
   return (
     <footer className="footer">
       <div className="container d-flex flex-column flex-md-row justify-content-between gap-2">

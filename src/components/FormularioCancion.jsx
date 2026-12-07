@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { generos } from '../data/canciones'
 
 const formularioVacio = {
@@ -53,27 +53,22 @@ const validar = (datos) => {
 }
 
 const FormularioCancion = ({ cancionEditar, alGuardar, alCancelar }) => {
-  const [datos, setDatos] = useState(formularioVacio)
+  // si me mandan una cancion para editar, el formulario empieza con sus datos
+  // (en Biblioteca le pongo un key distinto para que se reinicie al cambiar de cancion)
+  const [datos, setDatos] = useState(
+    cancionEditar
+      ? {
+          titulo: cancionEditar.titulo,
+          artista: cancionEditar.artista,
+          album: cancionEditar.album,
+          genero: cancionEditar.genero,
+          duracion: cancionEditar.duracion,
+          portada: cancionEditar.portada || '',
+        }
+      : formularioVacio
+  )
   const [errores, setErrores] = useState({})
   const [tocados, setTocados] = useState({})
-
-  // si me mandan una cancion para editar, lleno el formulario con sus datos
-  useEffect(() => {
-    if (cancionEditar) {
-      setDatos({
-        titulo: cancionEditar.titulo,
-        artista: cancionEditar.artista,
-        album: cancionEditar.album,
-        genero: cancionEditar.genero,
-        duracion: cancionEditar.duracion,
-        portada: cancionEditar.portada || '',
-      })
-    } else {
-      setDatos(formularioVacio)
-    }
-    setErrores({})
-    setTocados({})
-  }, [cancionEditar])
 
   const manejarCambio = (e) => {
     const { name, value } = e.target
@@ -101,7 +96,7 @@ const FormularioCancion = ({ cancionEditar, alGuardar, alCancelar }) => {
     if (Object.keys(erroresEncontrados).length > 0) return
 
     // quito espacios de mas antes de guardar
-    alGuardar({
+    const guardo = alGuardar({
       titulo: datos.titulo.trim(),
       artista: datos.artista.trim(),
       album: datos.album.trim(),
@@ -110,7 +105,8 @@ const FormularioCancion = ({ cancionEditar, alGuardar, alCancelar }) => {
       portada: datos.portada.trim(),
     })
 
-    if (!cancionEditar) {
+    // si no se guardo (por ejemplo, cancion repetida) dejo los datos
+    if (guardo !== false && !cancionEditar) {
       setDatos(formularioVacio)
       setTocados({})
     }
